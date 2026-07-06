@@ -1,0 +1,373 @@
+/* --- GLOBAL THEME --- */
+:root {
+    --primary: #4361ee;
+    --primary-hover: #3a0ca3;
+    --background: #f8f9fa; /* Light mode page background */
+    --surface: #ffffff;
+    --panel-bg: #f1f3f5;
+    --text-main: #2b2d42;
+    --grid-line: #ced4da;
+    --shaded: #2b2d42;
+    --crossed: #e63946;
+    --completed: #2a9d8f;
+    --pattern-color: #94a3b8; /* NEW: Dot pattern colour for light mode */
+}
+
+/* Dark Mode Overrides */
+[data-theme="dark"] {
+    --primary: #48bfe3;
+    --primary-hover: #5390d9;
+    --background: #121212; /* Dark mode page background */
+    --surface: #1e1e24;
+    --panel-bg: #2b2d31;
+    --text-main: #f8f9fa;
+    --grid-line: #495057;
+    --shaded: #e0e1dd;
+    --crossed: #ff595e;
+    --completed: #ffca3a;
+    --pattern-color: #3f3f46; /* NEW: Subtle dark grey dots for dark mode */
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    
+    /* --- The Dynamic Background Pattern --- */
+    background-color: var(--background);
+    background-image: radial-gradient(var(--pattern-color) 2px, transparent 2px);
+    background-size: 100px 100px;
+    
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 40px 20px;
+    min-height: 100vh; /* Ensures the page is always full height */
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--text-main);
+    text-align: center;
+}
+
+/* --- SCREENS & CONTAINERS --- */
+.hidden {
+    display: none !important;
+}
+
+/* The standard 900px constraint for the menu screens */
+#home-screen, #setup-screen, #play-options-screen {
+    background: var(--surface);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+    margin-top: 50px; /* <--- ADD THIS SPACER */
+}
+
+/* The dynamic, stretching constraint for the actual game board */
+#main-screen {
+    background: var(--surface);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    margin-top: 50px; /* <--- ADD THIS SPACER */
+    
+    width: max-content;
+    max-width: 95vw;
+    overflow-x: auto;
+}
+
+/* --- BUTTONS --- */
+button {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    margin: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 4px 6px rgba(67, 97, 238, 0.2);
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(67, 97, 238, 0.3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* --- INPUTS --- */
+input[type="number"] {
+    padding: 10px;
+    font-size: 16px;
+    border: 2px solid var(--grid-line);
+    border-radius: 8px;
+    width: 80px;
+    text-align: center;
+    margin: 0 10px;
+}
+
+/* --- GRID LAYOUT --- */
+#nonogram-wrapper {
+    display: grid;
+    /* This creates a 2x2 layout that perfectly hugs your content */
+    grid-template-columns: max-content max-content;
+    grid-template-areas: 
+        "empty cols"
+        "rows grid";
+    margin-top: 20px;
+    justify-content: center;
+    
+    /* Prevents ugly blue text-highlighting while dragging */
+    user-select: none; 
+    -webkit-user-select: none;
+    /* Prevents the browser page from scrolling while dragging on touch devices */
+    touch-action: none; 
+}
+
+#top-left-corner {
+    grid-area: empty;
+}
+
+#col-labels {
+    grid-area: cols;
+    display: flex;
+}
+
+#row-labels {
+    grid-area: rows;
+    display: flex;
+    flex-direction: column;
+}
+
+#grid-container {
+    grid-area: grid;
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-row {
+    display: flex;
+}
+
+/* --- CELLS & ZONES --- */
+.cell { 
+    box-sizing: border-box; 
+    width: 40px; /* Increased from 34px */
+    height: 40px; 
+    min-width: 40px; 
+    min-height: 40px;
+    border: 1px solid var(--grid-line); 
+    cursor: pointer; 
+    background-color: var(--surface);
+    transition: background-color 0.15s ease;
+}
+
+.col-label-zone {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 40px; /* Matched to cell width */
+    min-width: 40px; 
+    text-align: center;
+    padding-bottom: 8px;
+    font-size: 15px; /* Slightly larger text */
+    background-color: var(--panel-bg);
+    border: 1px solid var(--grid-line);
+}
+
+.row-label-zone {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 40px; /* Matched to cell height */
+    min-height: 40px; 
+    gap: 6px; 
+    white-space: nowrap; 
+    padding-right: 10px; 
+    padding-left: 10px;
+    font-size: 15px; 
+    background-color: var(--panel-bg);
+    border: 1px solid var(--grid-line);
+}
+
+/* --- GAMEPLAY STATES --- */
+.cell.shaded {
+    background-color: var(--shaded);
+}
+
+.cell.crossed {
+    position: relative;
+}
+
+.cell.crossed::after {
+    content: "✕"; /* Neater visual cross */
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--crossed);
+}
+
+/* --- LABELS INTERACTIVITY --- */
+.label-zone span {
+    cursor: pointer;
+    display: inline-block;
+    transition: all 0.15s ease;
+}
+
+.label-zone span:hover {
+    transform: scale(1.2);
+    color: var(--primary);
+}
+
+.completed-label {
+    color: #ff6d00 !important; /* Bold vibrant orange */
+    font-weight: 900;
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+/* --- TEXT PANELS (RULES & STRATEGIES) --- */
+.info-panel {
+    text-align: left;
+    background: var(--panel-bg);
+    padding: 25px 35px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    font-size: 16px;
+    color: var(--text-main);
+    border: 1px solid var(--grid-line);
+}
+
+.info-panel ul, .info-panel ol {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+.info-panel li {
+    margin-bottom: 12px;
+}
+
+/* --- TIMER & GAMEPLAY STATES --- */
+#timer-display {
+    font-size: 28px;
+    font-weight: bold;
+    font-family: monospace;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+/* Centres the pause image and gives it a nice polished look */
+#pause-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+#pause-screen img {
+    max-width: 100%;
+    max-height: 60vh; /* Prevents it from being too massive on big monitors */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* --- BUTTON ROWS & COLOURS --- */
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.btn-success {
+    background-color: #27ae60 !important; /* Green */
+}
+.btn-success:hover {
+    background-color: #219653 !important;
+}
+
+.btn-warning {
+    background-color: #f39c12 !important; /* Orange/Yellow */
+}
+.btn-warning:hover {
+    background-color: #d68910 !important;
+}
+
+/* --- PRINT RULES --- */
+@media print {
+    #setup-screen, button, h2 { display: none !important; }
+    #main-screen { display: flex !important; justify-content: center; box-shadow: none; }
+    #nonogram-wrapper { margin: 0 !important; zoom: 0.6; }
+    .cell.shaded { background-color: white !important; }
+    .cell.empty::after, .cell.crossed::after { display: none !important; }
+}
+
+/* --- GLOBAL SIGNATURE (Moved to Bottom-Left) --- */
+#signature {
+    position: fixed;
+    bottom: 20px; /* Shifted back to the bottom */
+    left: 25px;   /* Shifted to the left */
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+    background: var(--surface); /* Uses variable for dark mode support */
+    padding: 12px 24px;
+    border-radius: 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    border: 2px solid var(--grid-line);
+    z-index: 1000;
+}
+
+#signature a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+#signature a:hover {
+    text-decoration: underline;
+}
+
+/* --- THEME TOGGLE BUTTON (Top-Right) --- */
+#theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    padding: 0;
+    margin: 0;
+    background-color: var(--surface);
+    border: 2px solid var(--grid-line);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+#theme-toggle:hover {
+    background-color: var(--panel-bg);
+    transform: scale(1.1);
+}

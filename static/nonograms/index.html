@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nonogram World</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button type="button" id="theme-toggle" onclick="toggleTheme()">☀️</button>
+
+    <div id="home-screen">
+        <h2>Welcome to Nonogram World</h2>
+        <br>
+
+        <!-- NEW: The Resume Button -->
+        <button type="button" id="resume-btn" class="hidden btn-success" onclick="resumeGame()" style="margin-bottom: 20px;">Continue Previous Game</button>
+        <br>
+
+        <button type="button" onclick="goToSetup('maker')">Nonogram Maker</button>
+        <button type="button" onclick="goToSetup('player')">Play Nonograms</button>
+        <button type="button" onclick="goToRules()">Rules</button>
+    </div>
+
+    <div id="rules-screen" class="hidden">
+        <h2>The Rules of Nonograms</h2>
+        <div class="info-panel">
+            <p>The goal is to reveal a hidden picture by shading in the correct cells based on the numerical clues provided.</p>
+            <ol>
+                <li><strong>The Grid:</strong> You start with a blank grid of squares. Your job is to determine which squares should be <b>shaded</b> and which should be marked with a <b>cross (X)</b> (meaning they remain empty).</li>
+                <li><strong>The Numbers (Clues):</strong> The numbers at the top of the columns and to the left of the rows tell you how many unbroken lines of shaded squares there are in that given row or column.</li>
+                <li><strong>The Order:</strong> If a row says <code>2 5</code>, it means there is exactly one set of 2 shaded squares, followed by exactly one set of 5 shaded squares, reading from left to right.</li>
+                <li><strong>The Gap:</strong> There <b>must</b> be at least one empty square (an X) between any two blocks of shaded squares in the same row or column. (e.g., between the 2 and the 5).</li>
+            </ol>
+        </div>
+        <button type="button" onclick="goToStrategies()">Possible Strategies</button>
+        <button type="button" onclick="goToHome()">Back to Menu</button>
+    </div>
+
+    <div id="strategies-screen" class="hidden">
+        <h2>Possible Strategies - Implied by the Rules</h2>
+        <div class="info-panel">
+            <ul>
+                <li><strong>The Overlap (The Sure Thing):</strong> If a row has 10 cells, and the clue is <code>8</code>, count 8 cells from the left, then count 8 cells from the right. The overlapping cells in the middle <i>must</i> be shaded no matter what!</li>
+                <li><strong>Edge Packing:</strong> If you figure out that a block starts at the absolute edge of the grid, you can safely shade the exact number of squares required by the clue, and immediately place an <b>X</b> at the end of it.</li>
+                <li><strong>Plugging Unreachable Gaps:</strong> If you place a block of shaded cells and put an X on both sides, look at the remaining empty space. If an empty gap is only 2 cells wide, but the remaining clues for that line are <code>3</code> or higher, that gap is "dead space". Fill it with X's!</li>
+                <li><strong>Extending Boundaries:</strong> If a row clue is <code>4</code> and you have found one shaded square, but there is an X blocking it immediately to its left, you know the block <i>must</i> grow to the right. You can safely shade the next three squares to the right!</li>
+            </ul>
+        </div>
+        <button type="button" onclick="goToRules()">Back to Rules</button>
+        <button type="button" onclick="goToHome()">Main Menu</button>
+    </div>
+
+    <div id="setup-screen" class="hidden">
+        <h2 id="setup-title">Enter Grid Size</h2>
+        <label for="grid-rows">Rows:</label>
+        <input type="number" id="grid-rows" value="5" min="2" max="20">
+        <br><br>
+        <label for="grid-cols">Columns:</label>
+        <input type="number" id="grid-cols" value="5" min="2" max="20">
+        <br><br>
+        <button type="button" onclick="handleSetupNext()">Next</button>
+        <button type="button" onclick="goToHome()">Back</button>
+    </div>
+
+    <div id="play-options-screen" class="hidden">
+        <h2>Choose Game Mode</h2>
+        <br>
+        <button type="button" onclick="importAndPlay()">Import & Solve</button>
+        <button type="button" onclick="generateRandomGame()">Random Puzzle</button>
+        <button type="button" onclick="goToHome()">Back</button>
+    </div>
+
+    <div id="main-screen" class="hidden">
+        <h2 id="main-title">Nonogram</h2>
+        
+        <div id="start-screen" class="hidden">
+            <button type="button" onclick="startPlayerGame()" style="font-size: 20px; padding: 15px 30px;">Start Timer & Play</button>
+            <br><br>
+            <button type="button" onclick="goToHome()">Main Menu</button>
+        </div>
+
+        <div id="timer-display" class="hidden">00:00</div>
+        
+        <div id="pause-screen" class="hidden">
+            <img src="pause_img.jpeg" alt="Game Paused" />
+        </div>
+        
+        <div id="nonogram-wrapper">
+            <div id="top-left-corner"></div>
+            <div id="col-labels"></div>
+            <div id="row-labels"></div>
+            <div id="grid-container"></div>
+        </div>
+        
+        <br>
+        <div id="maker-buttons">
+            <div class="button-row">
+                <button type="button" onclick="generateLabels()">Add Up</button>
+                <button type="button" onclick="solveGrid()">Check / Solve</button>
+                <button type="button" onclick="clearGrid()">Clear Grid</button>
+            </div>
+            <div class="button-row">
+                <button type="button" onclick="exportDesign()">Export Design</button>
+                <button type="button" onclick="importDesign()">Import Design</button>
+                <button type="button" onclick="window.print()">Print Puzzle</button>
+            </div>
+            <div class="button-row">
+                <button type="button" onclick="goToSetup('maker')">Alter Sizes & Start Over</button>
+                <button type="button" onclick="goToHome()">Main Menu</button>
+            </div>
+        </div>
+
+        <div id="player-buttons" class="hidden">
+            <div class="button-row">
+                <button type="button" onclick="undo()">Undo</button>
+                <button type="button" onclick="redo()">Redo</button>
+                <button type="button" onclick="checkProgress()">Check My Progress</button>
+            </div>
+            <div class="button-row">
+                <button type="button" id="pause-btn" class="btn-warning" onclick="togglePause()">Pause</button>
+                <button type="button" id="submit-btn" class="btn-success" onclick="checkPlayerAnswer()">Submit</button>
+                <button type="button" onclick="exportPuzzleCode()">Export Puzzle</button>
+            </div>
+            <div class="button-row">
+                <button type="button" onclick="clearGrid()">Clear Grid</button>
+                <button type="button" onclick="showSolution()">Give Up (Show Solution)</button>
+                <button type="button" onclick="goToHome()">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="signature">
+        Created by <a href="/" target="_blank" rel="noopener noreferrer">Om Joglekar</a>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

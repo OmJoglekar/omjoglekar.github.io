@@ -1,0 +1,93 @@
+<!-- <style>
+  .prose,
+  .max-w-prose,
+  .article-style {
+    max-width: 78% !important;
+  }
+</style> -->
+
+<!-- {{ if .IsHome }}
+<style>
+  /* This strictly targets ONLY your main page, preserving your careful 78% pruning */
+  .prose,
+  .max-w-prose,
+  .article-style {
+    max-width: 78% !important;
+  }
+</style>
+{{ else }}
+<style>
+  /* This targets all subpages (like Anime and Gallery) to fix the squeeze */
+  .prose,
+  .max-w-prose,
+  .article-style {
+    max-width: 100vw !important; 
+  }
+</style>
+{{ end }} -->
+
+<style>
+  /* GLOBAL STYLES */
+  
+  /* Nudge the theme picker up to perfectly align with the moon icon */
+  header select[onchange*="data-theme-pack"] {
+    transform: translateY(-3px) !important; 
+  }
+</style>
+
+{{ if .IsHome }}
+<style>
+  /* ----------------------------------------------------
+     MAIN PAGE STYLES
+  ---------------------------------------------------- */
+  
+  /* Force exact width so short paragraphs don't shrink the invisible box. */
+  /* This ensures the left-hand starting border of CV, Masters Thesis, and Notes align perfectly! */
+  .prose,
+  .max-w-prose,
+  .article-style {
+    width: 78% !important;       /* The Magic Fix: forces the box to be exactly 78% */
+    max-width: 78% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: justify !important;
+  }
+</style>
+{{ else }}
+<style>
+  /* ----------------------------------------------------
+     SUBPAGE STYLES (Anime, Gallery, etc.)
+  ---------------------------------------------------- */
+  
+  /* Nuke ALL the specific Tailwind wrapper classes holding the HTML hostage */
+  .max-w-screen-xl,
+  .max-w-6xl,
+  .max-w-prose,
+  .prose,
+  .article-style {
+    width: 90% !important;
+    max-width: 90% !important;
+  }
+</style>
+{{ end }}
+
+<!-- THEME DROPDOWN FIX -->
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    // Find the theme dropdown menu
+    const themeSelector = document.querySelector('select[onchange*="data-theme-pack"]');
+    
+    if (themeSelector) {
+      // 1. Find and remove the blank "Theme" placeholder option
+      const placeholderOption = themeSelector.querySelector('option[value=""]');
+      if (placeholderOption) {
+        placeholderOption.remove();
+      }
+      
+      // 2. If the user hasn't picked a theme yet, force the dropdown to display "default"
+      if (!localStorage.getItem('hb-theme-pack')) {
+        themeSelector.value = 'default';
+      }
+    }
+  });
+</script>

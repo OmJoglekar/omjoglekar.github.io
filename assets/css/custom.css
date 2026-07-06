@@ -1,0 +1,14 @@
+/* Hide the entire footer attribution container */
+.powered-by {
+  display: none !important;
+}
+/* Make email links monospaced */
+a[href^="mailto:"] {
+  font-family: monospace;
+  font-size: 0.9em;
+}
+/* Remove text squeezing globally across the entire site */
+.article-style,
+.prose {
+  max-width: 100% !important;
+}
