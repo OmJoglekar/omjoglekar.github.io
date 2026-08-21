@@ -34,7 +34,7 @@ sections:
     content:
       title: Curriculum Vitae
       text: |
-        My CV was last updated in May 2026. You can view and download the full document <a href="/uploads/cv.pdf" target="_blank">here</a>.
+        My CV was last updated in May 2026. You can view and download the full document <a href="/uploads/CV.pdf" target="_blank">here</a>.
     design:
       columns: '1'
       
