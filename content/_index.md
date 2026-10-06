@@ -156,7 +156,7 @@ sections:
         *   **Psychological / Mind-Games:** *Tomodachi Game*, *Code Geass*, *Zankyou no Terror*
         *   **Dark Fantasy / Horror / Survival:** *Demon Slayer*, *Chainsaw Man*, *Hell's Paradise*, *Dororo*, *Vinland Saga*, *Takopi's Original Sin*
         *   **Romance / Drama:** *Your Lie in April*, *Fruits Basket*, *Golden Time*, *Angel Beats*
-        *   **Romcom:** *Kaguya-sama: Love Is War* (goated romcom ), *Toradora!*
+        *   **Romcom:** *Kaguya-sama: Love Is War* (goated romcom), *Toradora!*
         *   **Comedy / Parody:** *Grand Blue*, *Konosuba*, *One Punch Man*, *Haven't You Heard? I'm Sakamoto*
         *   **Ecchi / Harem:** *Prison School*, *Oruchuban Ebichu*
         *   **Sci-Fi / Competitions:** *Food Wars!*, *Blue Lock*

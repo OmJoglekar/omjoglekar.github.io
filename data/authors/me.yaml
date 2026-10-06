@@ -12,22 +12,31 @@ postnominals:
   - B.S.+M.Sc.
 status:
   icon: ""
-role: Mathematics Graduate
+role: PhD Student in Mathematics
 bio: |
   I have recently finished my five-year B.S.+M.Sc. Dual Degree from the Mathematics department at the Indian Institute of Technology Bombay (IITB). My research interests lie predominantly in combinatorics. I enjoy studying enumerative and algebraic combinatorics in particular, alongside algebraic graph theory, coding theory, association schemes, and design theory. Previously, I have also explored Hopf theory, species, and operads.
+
+  I am currently pursuing my PhD in Mathematics at Uniwersytet Gdański under the joint supervision of Prof. Marcin Marciniak and Prof. Felix Huber.
   
   Outside of maths, I watch a lot of anime and indulge myself in a variety of sports like cycling, swimming, trekking, and football. I also love learning and exploring new languages, and I am currently inventing my own constructed language called Shrunkas. You can find more about my hobbies in the personal section.
 
 affiliations:
   - name: Indian Institute of Technology Bombay
     url: 
-  - name: joglekar.math@gmail.com
-    url: mailto:joglekar.math@gmail.com
+  - name: Uniwersytet Gdański
+    url: 
+  - name: om.joglekar.iitb@gmail.com
+    url: mailto:om.joglekar.iitb@gmail.com
+  - name: ommilind.joglekar@phdstud.ug.edu.pl
+    url: mailto:ommilind.joglekar@phdstud.ug.edu.pl
 
 links:
   - icon: hero/envelope
-    url: mailto:joglekar.math@gmail.com
-    label: E-mail Me
+    url: mailto:om.joglekar.iitb@gmail.com
+    label: E-mail (Personal)
+  - icon: hero/envelope
+    url: mailto:ommilind.joglekar@phdstud.ug.edu.pl
+    label: E-mail (University)
   - icon: brands/github
     url: https://github.com/OmJoglekar
 
@@ -41,19 +50,18 @@ interests:
   - Design Theory
 
 education:
+  - degree: PhD in Mathematics
+    institution: Uniwersytet Gdański (Wydział Matematyki, Fizyki i Informatyki)
+    start: "Oct 2026 - Oct 2030"
+    end: ""
+    summary: |
+      Doctoral studies in Mathematics.
   - degree: 5 year B.S.+M.Sc. Dual Degree in Mathematics
     institution: Indian Institute of Technology Bombay (IITB)
-    start: Nov 2021
-    end: May 2026
+    start: "Nov 2021 - May 2026"
+    end: ""
     summary: |
       Five-year dual degree mathematics programme.
-
-experience:
-  - role: khazz
-    org: khazz
-    start: 2026-01-01
-    summary: |
-      khazz
 
 skills:
   - name: Technical Skills
@@ -81,11 +89,4 @@ languages:
   - name: Shrunkas
     level: 5
     label: Creator
-
-awards:
-  - title: khazz
-    awarder: khazz
-    date: "2026-01-01"
-    summary: khazz
-    icon: hero/trophy
   

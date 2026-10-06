@@ -50,7 +50,7 @@
     max-width: 78% !important;
     margin-left: auto !important;
     margin-right: auto !important;
-    text-align: justify !important;
+    text-align: left !important;
   }
 </style>
 {{ else }}
@@ -86,7 +86,7 @@
       
       // 2. If the user hasn't picked a theme yet, force the dropdown to display "default"
       if (!localStorage.getItem('hb-theme-pack')) {
-        themeSelector.value = 'default';
+        themeSelector.value = 'synthwave';
       }
     }
   });
